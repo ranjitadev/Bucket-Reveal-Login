@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffd400;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding-bottom: 64px;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 28px 24px;
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+  clip-path: inset(0 100% 0 0);
+  animation: revealCard 3.2s ease forwards;
+}
+
+.login-card h2 {
+  text-align: center;
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+  color: #1f2937;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  outline: none;
+  background: #ffffff;
+}
+
+.field input:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #f59e0b;
+  color: #111827;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+button:hover {
+  background: #e59005;
+}
+
+button:active {
+  transform: scale(0.99);
+}
+
+/* Custom SVG Character Animation */
+.walker {
+  position: absolute;
+  bottom: -4px;
+  left: -76px;
+  animation: walkAcross 3.2s linear forwards;
+  pointer-events: none;
+}
+
+.svg-character .torso {
+  animation: bodyBob 0.32s ease-in-out infinite alternate;
+  transform-origin: 38px 50px;
+}
+
+.svg-character .leg-front {
+  animation: strideFront 0.32s ease-in-out infinite alternate;
+  transform-origin: 41px 61px;
+}
+
+.svg-character .leg-back {
+  animation: strideBack 0.32s ease-in-out infinite alternate;
+  transform-origin: 35px 61px;
+}
+
+.svg-character .arm-bucket {
+  animation: swingBucket 0.32s ease-in-out infinite alternate;
+  transform-origin: 44px 41px;
+}
+
+.status {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #065f46;
+  min-height: 20px;
+}
+
+@keyframes revealCard {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes walkAcross {
+  0% {
+    left: -76px;
+  }
+  100% {
+    left: calc(100% + 8px);
+  }
+}
+
+@keyframes bodyBob {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes strideFront {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes strideBack {
+  from {
+    transform: rotate(18deg);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes swingBucket {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}

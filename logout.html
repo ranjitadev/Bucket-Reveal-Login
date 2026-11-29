@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .stage.end-stage {
+      max-width: 640px;
+      padding-bottom: 24px;
+    }
+
+    .end-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 44px 32px;
+      border-radius: 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+      text-align: center;
+      animation: fadeCardIn 0.45s ease forwards;
+    }
+
+    .end-card h1 {
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      font-weight: 800;
+      color: #1f2937;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .end-card p {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+
+    .relogin-btn {
+      width: auto;
+      padding: 11px 28px;
+      border-radius: 10px;
+    }
+
+    @keyframes fadeCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage end-stage">
+    <section class="end-card">
+      <h1 id="thankYouHeading">THANK YOU FOR LOGGING IN!</h1>
+      <p>You have been safely logged out.</p>
+      <button type="button" class="relogin-btn" id="homeBtn">Home</button>
+    </section>
+  </main>
+
+  <script>
+    const lastUser = localStorage.getItem("loggedInUser");
+    if (lastUser) {
+      document.getElementById("thankYouHeading").textContent = `THANK YOU FOR LOGGING IN, ${lastUser.toUpperCase()}!`;
+      localStorage.removeItem("loggedInUser");
+    }
+
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
